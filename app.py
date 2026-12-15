@@ -64,12 +64,12 @@ st.sidebar.info(
     "*Software Educativo para Química y Procesos (TSL-2)*"
 )
 
-# Pestañas principales: Guía Teórico-Práctica + Las 3 Unidades del Curso
+# Pestañas principales con nombres cortos para verse completas en PC y celular
 tab_guia, tab1, tab2, tab3 = st.tabs([
-    "📖 Guía Teórica y Práctica",
-    "📊 Unidad 1: Organización y Frecuencias",
-    "🎯 Unidad 2: Tendencia Central, Orden y Dispersión",
-    "📈 Unidad 3: Control Estadístico de Procesos (CEP)"
+    "📖 Guía y Teoría",
+    "📊 U1: Frecuencias",
+    "🎯 U2: Tendencia y Dispersión",
+    "📈 U3: Control (CEP)"
 ])
 
 # ==========================================
@@ -108,13 +108,13 @@ with tab_guia:
         Sigue estas instrucciones paso a paso cuando realices la práctica asignada de forma independiente:
 
         1. **Carga de Datos:** Abre el menú lateral izquierdo (tocando `>>` si estás en teléfono), selecciona **"Subir archivo Excel / CSV"** y carga la hoja de cálculo asignada por el profesor (o los datos experimentales de tu equipo).
-        2. **Actividad 1 — Organización (Pestaña Unidad 1):**
+        2. **Actividad 1 — Organización (Pestaña U1: Frecuencias):**
            * Analiza una variable **cualitativa** (ej. `Turno`) y una **cuantitativa** (ej. `pH_Solucion`).
            * Toma captura de la tabla de frecuencias y del histograma. Explica brevemente cuántas clases generó la Regla de Sturges y dónde se concentra la mayor frecuencia.
-        3. **Actividad 2 — Detección de Errores (Pestaña Unidad 2):**
+        3. **Actividad 2 — Detección de Errores (Pestaña U2: Tendencia y Dispersión):**
            * Selecciona la variable `pH_Solucion`, revisa las tarjetas métricas y lee el **Diagnóstico del Sistema**.
            * Observa el **Boxplot**, identifica si existen valores atípicos (*outliers*) fuera de los bigotes y justifica con criterio químico cuál medida es más representativa aquí: **¿la Media o la Mediana?**
-        4. **Actividad 3 — Monitoreo de Planta (Pestaña Unidad 3):**
+        4. **Actividad 3 — Monitoreo de Planta (Pestaña U3: Control CEP):**
            * Selecciona la variable `Temperatura_C` con tamaño de subgrupo `n = 5`.
            * Revisa las **Cartas $\bar{X}$ y $R$**, identifica qué lote o subgrupo se salió de los límites de control ($LCS / LCI$) y propón **dos posibles causas operativas o químicas** que expliquen esa falla en planta.
         5. **Entrega:** Compila tus capturas junto con tus análisis técnicos en un informe breve identificando a los integrantes del equipo.
