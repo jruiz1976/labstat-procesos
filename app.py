@@ -71,7 +71,7 @@ st.sidebar.info(
 # --- CUERPO PRINCIPAL ---
 if df is not None:
     with st.expander("👀 Ver tabla de datos crudos", expanded=False):
-        st.dataframe(df, use_container_width=True)
+        st.dataframe(df, use_container_width=True, hide_index=True)
 
     cols_num = df.select_dtypes(include=[np.number]).columns.tolist()
     cols_cat = df.select_dtypes(exclude=[np.number]).columns.tolist()
@@ -106,6 +106,7 @@ if df is not None:
             marcas = [(bordes[i] + bordes[i+1])/2 for i in range(len(conteos))]
             
             tabla_frec = pd.DataFrame({
+                "Clase": range(1, k + 1),
                 "Intervalo de Clase": intervalos,
                 "Marca de Clase (Xi)": np.round(marcas, 3),
                 "Frecuencia Absoluta (fi)": conteos,
@@ -113,18 +114,17 @@ if df is not None:
                 "Frecuencia Acumulada (Fi)": np.cumsum(conteos)
             })
             
-            col1, col2 = st.columns([1.2, 1])
-            with col1:
-                st.markdown(f"**Tabla de Distribución de Frecuencias (Regla de Sturges: k = {k} clases)**")
-                st.dataframe(tabla_frec, use_container_width=True)
-            with col2:
-                fig_hist = px.histogram(
-                    df, x=var_sel, nbins=k, 
-                    title=f"Histograma de {var_sel} | Lic. Jesús Martín Ruiz González", 
-                    color_discrete_sequence=["#0083B8"]
-                )
-                fig_hist.update_layout(bargap=0.05)
-                st.plotly_chart(fig_hist, use_container_width=True)
+            st.markdown(f"**Tabla de Distribución de Frecuencias (Regla de Sturges: k = {k} clases)**")
+            st.dataframe(tabla_frec, use_container_width=True, hide_index=True)
+            
+            st.divider()
+            fig_hist = px.histogram(
+                df, x=var_sel, nbins=k, 
+                title=f"Histograma de {var_sel} | Lic. Jesús Martín Ruiz González", 
+                color_discrete_sequence=["#0083B8"]
+            )
+            fig_hist.update_layout(bargap=0.05)
+            st.plotly_chart(fig_hist, use_container_width=True)
                 
         elif tipo_var == "Cualitativa (Categórica)":
             if cols_cat:
@@ -133,16 +133,15 @@ if df is not None:
                 frec_cat.columns = [var_cat, "Frecuencia Absoluta"]
                 frec_cat["Frecuencia Relativa (%)"] = np.round((frec_cat["Frecuencia Absoluta"] / len(df)) * 100, 2)
                 
-                c1, c2 = st.columns(2)
-                with c1:
-                    st.markdown(f"**Tabla de Frecuencias por {var_cat}**")
-                    st.dataframe(frec_cat, use_container_width=True)
-                with c2:
-                    fig_bar = px.bar(
-                        frec_cat, x=var_cat, y="Frecuencia Absoluta", 
-                        title=f"Distribución por {var_cat} | Lic. Jesús Martín Ruiz González", color=var_cat
-                    )
-                    st.plotly_chart(fig_bar, use_container_width=True)
+                st.markdown(f"**Tabla de Frecuencias por {var_cat}**")
+                st.dataframe(frec_cat, use_container_width=True, hide_index=True)
+                
+                st.divider()
+                fig_bar = px.bar(
+                    frec_cat, x=var_cat, y="Frecuencia Absoluta", 
+                    title=f"Distribución por {var_cat} | Lic. Jesús Martín Ruiz González", color=var_cat
+                )
+                st.plotly_chart(fig_bar, use_container_width=True)
             else:
                 st.info("No se detectaron columnas cualitativas en este conjunto de datos.")
 
@@ -215,3 +214,5 @@ if df is not None:
 
     # ==========================================
     # UNIDAD 3: CONTROL ESTADÍSTICO DE PROCESOS (CEP)
+    # ==========================================
+    with tab3:
