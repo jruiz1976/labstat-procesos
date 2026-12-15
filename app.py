@@ -6,14 +6,15 @@ import plotly.graph_objects as go
 from scipy import stats
 
 st.set_page_config(
-    page_title="LabStat Procesos - Lic. Jesús Martín Ruiz González",
+    page_title="LabStat Procesos - UPTOS Clodosbaldo Russián | Lic. Jesús Martín Ruiz González",
     page_icon="🧪",
     layout="wide"
 )
 
 st.title("🧪 LabStat Procesos: Estadística Aplicada a Procesos Químicos")
 st.markdown(
-    "**Unidad Curricular:** Talleres, Seminarios y Laboratorios II (TSL-2) | **Módulo 1**  \n"
+    "🏛️ **Universidad Politécnica Territorial del Oeste de Sucre "Clodosbaldo Russián" (UPTOS)**  \n"
+    "**PNF en Procesos Químicos / Química** | **Unidad Curricular:** Talleres, Seminarios y Laboratorios II (TSL-2)  \n"
     "👨‍🏫 **Autor y Facilitador:** Licenciado Jesús Martín Ruiz González"
 )
 
@@ -61,6 +62,7 @@ st.sidebar.info(
     "**© Derechos de Autor**\n\n"
     "Desarrollado por:\n"
     "**Licenciado Jesús Martín Ruiz González**\n\n"
+    "🏛️ **UPTOS "Clodosbaldo Russián"**\n"
     "*Software Educativo para Química y Procesos (TSL-2)*"
 )
 
@@ -78,8 +80,8 @@ tab_guia, tab1, tab2, tab3 = st.tabs([
 with tab_guia:
     st.subheader("Manual Teórico-Práctico del Estudiante (TSL-2)")
     st.markdown(
-        "Bienvenido a **LabStat Procesos**. Antes de analizar datos o realizar tus prácticas autónomas, "
-        "revisa los fundamentos teóricos, los pasos de trabajo y los criterios de evaluación diseñados por el **Licenciado Jesús Martín Ruiz González**."
+        "Bienvenido a **LabStat Procesos**, herramienta académica desarrollada para los estudiantes de la "
+        "**Universidad Politécnica Territorial del Oeste de Sucre "Clodosbaldo Russián" (UPTOS)** por el **Licenciado Jesús Martín Ruiz González**."
     )
 
     with st.expander("📘 1. Glosario Químico-Estadístico (Conceptos Fundamentales)", expanded=True):
@@ -185,7 +187,7 @@ if df is not None:
             st.divider()
             fig_hist = px.histogram(
                 df, x=var_sel, nbins=k,
-                title=f"Histograma de {var_sel}<br><sub>Lic. Jesús Martín Ruiz González</sub>",
+                title=f"Histograma de {var_sel}<br><sub>UPTOS "Clodosbaldo Russián" | Lic. Jesús Martín Ruiz González</sub>",
                 color_discrete_sequence=["#0083B8"]
             )
             fig_hist.update_layout(bargap=0.05)
@@ -204,7 +206,7 @@ if df is not None:
                 st.divider()
                 fig_bar = px.bar(
                     frec_cat, x=var_cat, y="Frecuencia Absoluta",
-                    title=f"Distribución por {var_cat}<br><sub>Lic. Jesús Martín Ruiz González</sub>", color=var_cat
+                    title=f"Distribución por {var_cat}<br><sub>UPTOS "Clodosbaldo Russián" | Lic. Jesús Martín Ruiz González</sub>", color=var_cat
                 )
                 st.plotly_chart(fig_bar, use_container_width=True)
             else:
@@ -271,7 +273,7 @@ if df is not None:
             with col_der:
                 fig_box = px.box(
                     y=datos_u2, points="all",
-                    title=f"Boxplot - {var_u2}<br><sub>Lic. Jesús Martín Ruiz González</sub>",
+                    title=f"Boxplot - {var_u2}<br><sub>UPTOS "Clodosbaldo Russián" | Lic. Jesús Martín Ruiz González</sub>",
                     labels={"y": var_u2}
                 )
                 fig_box.add_hline(y=media, line_dash="dash", line_color="red", annotation_text=f"Media: {media:.2f}")
@@ -359,7 +361,7 @@ if df is not None:
                 fig_x.add_hline(y=lcs_x, line_dash="dash", line_color="red", annotation_text=f"LCS: {lcs_x:.3f}")
                 fig_x.add_hline(y=x_doble_barra, line_dash="solid", line_color="green", annotation_text=f"LC: {x_doble_barra:.3f}")
                 fig_x.add_hline(y=lci_x, line_dash="dash", line_color="red", annotation_text=f"LCI: {lci_x:.3f}")
-                fig_x.update_layout(title=f"Carta de Control de Medias (X-barra) - {var_u3}<br><sub>Lic. Jesús Martín Ruiz González</sub>", xaxis_title="Número de Subgrupo / Lote", yaxis_title=f"Media de {var_u3}")
+                fig_x.update_layout(title=f"Carta de Control de Medias (X-barra) - {var_u3}<br><sub>UPTOS "Clodosbaldo Russián" | Lic. Jesús Martín Ruiz González</sub>", xaxis_title="Número de Subgrupo / Lote", yaxis_title=f"Media de {var_u3}")
                 st.plotly_chart(fig_x, use_container_width=True)
 
                 fig_r = go.Figure()
@@ -372,7 +374,7 @@ if df is not None:
                 fig_r.add_hline(y=lcs_r, line_dash="dash", line_color="red", annotation_text=f"LCS: {lcs_r:.3f}")
                 fig_r.add_hline(y=r_barra, line_dash="solid", line_color="green", annotation_text=f"LC: {r_barra:.3f}")
                 fig_r.add_hline(y=lci_r, line_dash="dash", line_color="red", annotation_text=f"LCI: {lci_r:.3f}")
-                fig_r.update_layout(title=f"Carta de Control de Rangos (R) - {var_u3}<br><sub>Lic. Jesús Martín Ruiz González</sub>", xaxis_title="Número de Subgrupo / Lote", yaxis_title="Rango (R)")
+                fig_r.update_layout(title=f"Carta de Control de Rangos (R) - {var_u3}<br><sub>UPTOS "Clodosbaldo Russián" | Lic. Jesús Martín Ruiz González</sub>", xaxis_title="Número de Subgrupo / Lote", yaxis_title="Rango (R)")
                 st.plotly_chart(fig_r, use_container_width=True)
 
         elif tipo_cep == "Por Atributos (Gráfico p - Proporción de Defectuosos)":
@@ -404,7 +406,7 @@ if df is not None:
             fig_p.add_hline(y=lcs_p, line_dash="dash", line_color="red", annotation_text=f"LCS: {lcs_p:.3f}")
             fig_p.add_hline(y=p_barra, line_dash="solid", line_color="green", annotation_text=f"LC: {p_barra:.3f}")
             fig_p.add_hline(y=lci_p, line_dash="dash", line_color="red", annotation_text=f"LCI: {lci_p:.3f}")
-            fig_p.update_layout(title="Carta de Control por Atributos (Gráfico p)<br><sub>Lic. Jesús Martín Ruiz González</sub>", xaxis_title="Lote Inspeccionado", yaxis_title="Fracción Defectuosa (p)")
+            fig_p.update_layout(title="Carta de Control por Atributos (Gráfico p)<br><sub>UPTOS "Clodosbaldo Russián" | Lic. Jesús Martín Ruiz González</sub>", xaxis_title="Lote Inspeccionado", yaxis_title="Fracción Defectuosa (p)")
             st.plotly_chart(fig_p, use_container_width=True)
 
 else:
@@ -416,4 +418,4 @@ else:
         st.info("👈 Sube un archivo Excel o CSV en el panel izquierdo (o activa la simulación) para comenzar.")
 
 st.divider()
-st.caption("© 2026 LabStat Procesos | Autoría y Diseño Pedagógico: **Licenciado Jesús Martín Ruiz González** | Todos los derechos reservados.")
+st.caption("© 2026 LabStat Procesos | 🏛️ **Universidad Politécnica Territorial del Oeste de Sucre "Clodosbaldo Russián" (UPTOS)** | Autoría y Diseño Pedagógico: **Licenciado Jesús Martín Ruiz González**")
