@@ -220,7 +220,7 @@ if df is not None:
         if cols_num:
             idx_defecto_u2 = len(cols_num) - 1
             var_u2 = st.selectbox('Selecciona la variable a evaluar:', cols_num, index=idx_defecto_u2, key='u2_num')
-            datos_u2 = df[var_u2].dropna().values
+            datos_u2 = df[var_u2].dropna().to_numpy(dtype=float, copy=True)
 
             st.markdown('#### 🧪 Laboratorio Interactivo: ¿Qué pasa si ocurre un error de medición?')
             inyectar = st.checkbox('Activar simulador de dato atípico (Outlier)')
@@ -312,16 +312,16 @@ if df is not None:
             with c_cfg3:
                 simular_falla = st.checkbox('🔥 Simular falla/desajuste en los últimos lotes')
 
-            serie_u3 = df[var_u3].dropna().values
+            serie_u3 = df[var_u3].dropna().to_numpy(dtype=float, copy=True)
             n_lotes = len(serie_u3) // n_subgrupo
 
             if n_lotes < 3:
                 st.warning('⚠️ Se necesitan al menos 3 subgrupos completos para construir el gráfico de control. Aumenta el número de muestras (n) en la barra lateral.')
             else:
-                datos_recortados = serie_u3[:n_lotes * n_subgrupo].reshape(n_lotes, n_subgrupo)
+                datos_recortados = serie_u3[:n_lotes * n_subgrupo].reshape(n_lotes, n_subgrupo).copy()
 
                 if simular_falla:
-                    desviacion = np.std(serie_u3) * 2.5
+                    desviacion = float(np.std(serie_u3) * 2.5)
                     datos_recortados[-2:] = datos_recortados[-2:] + desviacion
 
                 medias_sub = np.mean(datos_recortados, axis=1)
