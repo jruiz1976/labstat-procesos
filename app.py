@@ -105,7 +105,33 @@ with tab_guia:
         * **Gráfico $p$ (Por Atributos):** Evalúa la fracción o proporción de unidades defectuosas por lote inspeccionado.
         ''')
 
-    with st.expander('🛠️ 2. Instructivo de Práctica Autónoma (Actividad sin el Facilitador)', expanded=False):
+    with st.expander('🔬 2. Guía de Diagnóstico Químico: ¿Cómo interpretar los Gráficos de Control?', expanded=False):
+        st.markdown('''
+        Cuando analices un proceso en la **Pestaña U3 (Control CEP)**, utiliza esta tabla de diagnóstico para explicar qué está ocurriendo físicamente en el laboratorio o en la planta química:
+        ''')
+        diag_df = pd.DataFrame({
+            'Señal Observada en el Gráfico': [
+                '1. Punto fuera de límites en Carta X-barra, pero Carta R normal',
+                '2. Punto fuera de límites en Carta R (Rangos)',
+                '3. Tendencia sostenida (6 o más puntos seguidos subiendo o bajando)',
+                '4. Punto por encima de LCS en Gráfico p (Atributos)'
+            ],
+            '¿Qué significa estadísticamente?': [
+                'El proceso perdió el centrado (el promedio se desplazó), pero la dispersión interna sigue estable.',
+                'Aumentó la variabilidad interna; las mediciones dentro de un mismo lote son muy desiguales.',
+                'Deriva progresiva del proceso (aún no sale de límites, pero va camino al descontrol).',
+                'Aumento anormal en la proporción o porcentaje de unidades defectuosas del lote.'
+            ],
+            'Posibles Causas Químicas u Operativas': [
+                'Cambio de lote de reactivo/materia prima, descalibración repentina de un sensor (pH-metro/termopar) o ajuste erróneo de una válvula.',
+                'Agitación deficiente en el reactor, fluctuaciones de presión/voltaje o desgaste mecánico en bomba dosificadora.',
+                'Envenenamiento o desgaste progresivo de un catalizador, ensuciamiento (fouling) en intercambiador de calor o evaporación de solvente.',
+                'Falla en la etapa de envasado/sellado, contaminación cruzada del lote o temperatura fuera de especificación.'
+            ]
+        })
+        st.table(diag_df)
+
+    with st.expander('🛠️ 3. Instructivo de Práctica Autónoma (Actividad sin el Facilitador)', expanded=False):
         st.markdown('''
         Sigue estas instrucciones paso a paso cuando realices la práctica asignada de forma independiente:
 
@@ -118,11 +144,11 @@ with tab_guia:
            * Observa el **Boxplot**, identifica si existen valores atípicos (*outliers*) fuera de los bigotes y justifica con criterio químico cuál medida es más representativa aquí: **¿la Media o la Mediana?**
         4. **Actividad 3 — Monitoreo de Planta (Pestaña U3: Control CEP):**
            * Selecciona la variable `Temperatura_C` con tamaño de subgrupo `n = 5`.
-           * Revisa las **Cartas $\bar{X}$ y $R$**, identifica qué lote o subgrupo se salió de los límites de control ($LCS / LCI$) y propón **dos posibles causas operativas o químicas** que expliquen esa falla en planta.
+           * Revisa las **Cartas $\bar{X}$ y $R$**, identifica qué lote o subgrupo se salió de los límites de control ($LCS / LCI$) y apóyate en la **Guía de Diagnóstico Químico** (Sección 2) para proponer dos causas operativas o químicas que expliquen esa falla.
         5. **Entrega:** Compila tus capturas junto con tus análisis técnicos en un informe breve identificando a los integrantes del equipo.
         ''')
 
-    with st.expander('🏆 3. Rúbrica de Evaluación del Taller e Informe (Escala: 20 pts)', expanded=False):
+    with st.expander('🏆 4. Rúbrica de Evaluación del Taller e Informe (Escala: 20 pts)', expanded=False):
         rubrica_df = pd.DataFrame({
             'Criterio a Evaluar': [
                 '1. Gestión y Clasificación de Datos',
@@ -345,7 +371,7 @@ if df is not None:
                 fuera_r = (rangos_sub > lcs_r) | (rangos_sub < lci_r)
 
                 if np.any(fuera_x) or np.any(fuera_r):
-                    st.error(f'🚨 **ALERTA DE PROCESO FUERA DE CONTROL:** Se detectaron **{np.sum(fuera_x)} subgrupo(s)** fuera de los límites en la Carta X-barra y **{np.sum(fuera_r)}** en la Carta R. Se requiere acción correctiva.')
+                    st.error(f'🚨 **ALERTA DE PROCESO FUERA DE CONTROL:** Se detectaron **{np.sum(fuera_x)} subgrupo(s)** fuera de los límites en la Carta X-barra y **{np.sum(fuera_r)}** en la Carta R. Se requiere acción correctiva (consulta la Guía de Diagnóstico Químico en la Pestaña 0).')
                 else:
                     st.success('✅ **PROCESO BAJO CONTROL ESTADÍSTICO:** Todos los subgrupos operan dentro de los límites naturales de variación (LCS y LCI).')
 
