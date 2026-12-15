@@ -164,11 +164,11 @@ if df is not None:
             cv = (desv_std / media) * 100 if media != 0 else 0
 
             m1, m2, m3, m4, m5, m6 = st.columns(6)
-            m1.metric("Media (X̄)", f"{media:.3f}")
-            m2.metric("Mediana (Me)", f"{mediana:.3f}")
-            m3.metric("Moda (Mo)", f"{moda:.3f}")
-            m4.metric("Varianza (s²)", f"{varianza:.4f}")
-            m5.metric("Desv. Estándar (s)", f"{desv_std:.3f}")
+            m1.metric("Media", f"{media:.3f}")
+            m2.metric("Mediana", f"{mediana:.3f}")
+            m3.metric("Moda", f"{moda:.3f}")
+            m4.metric("Varianza", f"{varianza:.4f}")
+            m5.metric("Desv. Estándar", f"{desv_std:.3f}")
             m6.metric("Coef. Variación", f"{cv:.2f}%")
 
             if cv > 15:
@@ -183,13 +183,13 @@ if df is not None:
                 st.markdown("#### 📏 Explorador de Medidas de Orden")
                 percentil_sel = st.slider("Selecciona un Percentil (P):", 1, 99, 75)
                 val_percentil = np.percentile(datos_u2, percentil_sel)
-                st.info(f"**Percentil {percentil_sel} ($P_{{{percentil_sel}}}$):** `{val_percentil:.3f}`\n\n*Interpretación:* El {percentil_sel}% de las mediciones del proceso son menores o iguales a {val_percentil:.3f}.")
+                st.info(f"**Percentil {percentil_sel} (P{percentil_sel}):** `{val_percentil:.3f}`\n\n*Interpretación:* El {percentil_sel}% de las mediciones del proceso son menores o iguales a {val_percentil:.3f}.")
 
                 q1, q2, q3 = np.percentile(datos_u2, [25, 50, 75])
-                st.write(f"- **Cuartil 1 ($Q_1$ / $P_{{25}}$):** `{q1:.3f}`")
-                st.write(f"- **Cuartil 2 ($Q_2$ / Mediana):** `{q2:.3f}`")
-                st.write(f"- **Cuartil 3 ($Q_3$ / $P_{{75}}$):** `{q3:.3f}`")
-                st.write(f"- **Rango Intercuartílico ($RIC$):** `{(q3 - q1):.3f}`")
+                st.write(f"- **Cuartil 1 (Q1 / P25):** `{q1:.3f}`")
+                st.write(f"- **Cuartil 2 (Q2 / Mediana):** `{q2:.3f}`")
+                st.write(f"- **Cuartil 3 (Q3 / P75):** `{q3:.3f}`")
+                st.write(f"- **Rango Intercuartílico (RIC):** `{(q3 - q1):.3f}`")
 
             with col_der:
                 fig_box = px.box(
@@ -204,7 +204,7 @@ if df is not None:
         st.subheader("Control Estadístico de Procesos (Ref: D. Montgomery)")
         tipo_cep = st.radio(
             "Selecciona el tipo de Gráfico de Control:",
-            ["Por Variables (Gráficos X̄ - R)", "Por Atributos (Gráfico p - Proporción de Defectuosos)"],
+            ["Por Variables (Gráficos X-barra y R)", "Por Atributos (Gráfico p - Proporción de Defectuosos)"],
             horizontal=True
         )
 
@@ -217,3 +217,6 @@ if df is not None:
             7: {"A2": 0.419, "D3": 0.076, "D4": 1.924},
             8: {"A2": 0.373, "D3": 0.136, "D4": 1.864},
             9: {"A2": 0.337, "D3": 0.184, "D4": 1.816},
+            10: {"A2": 0.308, "D3": 0.223, "D4": 1.777}
+        }
+
