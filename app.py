@@ -64,20 +64,94 @@ st.sidebar.info(
     "*Software Educativo para Química y Procesos (TSL-2)*"
 )
 
-if df is not None:
-    with st.expander("👀 Ver tabla de datos crudos", expanded=False):
-        st.dataframe(df, use_container_width=True, hide_index=True)
+# Pestañas principales: Guía Teórico-Práctica + Las 3 Unidades del Curso
+tab_guia, tab1, tab2, tab3 = st.tabs([
+    "📖 Guía Teórica y Práctica",
+    "📊 Unidad 1: Organización y Frecuencias",
+    "🎯 Unidad 2: Tendencia Central, Orden y Dispersión",
+    "📈 Unidad 3: Control Estadístico de Procesos (CEP)"
+])
 
+# ==========================================
+# PESTAÑA 0: GUÍA TEÓRICA, PRÁCTICA Y EVALUACIÓN
+# ==========================================
+with tab_guia:
+    st.subheader("Manual Teórico-Práctico del Estudiante (TSL-2)")
+    st.markdown(
+        "Bienvenido a **LabStat Procesos**. Antes de analizar datos o realizar tus prácticas autónomas, "
+        "revisa los fundamentos teóricos, los pasos de trabajo y los criterios de evaluación diseñados por el **Licenciado Jesús Martín Ruiz González**."
+    )
+
+    with st.expander("📘 1. Glosario Químico-Estadístico (Conceptos Fundamentales)", expanded=True):
+        st.markdown("""
+        #### 🔹 Unidad 1: Organización de Datos
+        * **Variable Cualitativa (Categórica):** Describe una cualidad o categoría no numérica del proceso. *Ejemplo químico:* Turno de operación (Mañana, Tarde, Noche), tipo de catalizador o estado de una muestra (Aprobada / Rechazada).
+        * **Variable Cuantitativa (Numérica):** Es una medición que arroja un valor numérico continuo o discreto. *Ejemplo químico:* pH de una solución, concentración molar ($M$), temperatura de reacción ($^\circ\text{C}$) o caudal ($L/\text{min}$).
+        * **Regla de Sturges ($k$):** Fórmula ($k = 1 + 3.322 \log_{10} n$) que determina el número óptimo de intervalos de clase para agrupar datos continuos y construir un histograma equilibrado.
+
+        #### 🔹 Unidad 2: Medidas de Tendencia Central, Orden y Dispersión
+        * **Media Aritmética ($\bar{X}$):** Promedio tradicional de las mediciones. Representa el valor esperado cuando el proceso es estable, pero **es muy sensible a errores gruesos o valores atípicos (outliers)**.
+        * **Mediana ($Me$):** Valor central que divide los datos ordenados en dos mitades iguales (50% abajo y 50% arriba). *En química:* Si ocurrió un error de medición puntual (ej. derrame en titulación), **la mediana ignora ese extremo** y refleja mejor la realidad del proceso.
+        * **Moda ($Mo$):** Valor que aparece con mayor frecuencia en el conjunto de datos.
+        * **Cuartiles ($Q_1, Q_2, Q_3$) y Percentiles ($P$):** Dividen la muestra ordenada en partes porcentuales. El **Rango Intercuartílico ($RIC = Q_3 - Q_1$)** mide la dispersión del 50% central de los datos y es la base del Diagrama de Caja y Bigotes (*Boxplot*).
+        * **Desviación Estándar ($s$) y Varianza ($s^2$):** Miden qué tanto se dispersan las lecturas alrededor de la media. A menor desviación estándar, mayor es la **precisión (repetibilidad)** del método analítico o equipo.
+        * **Coeficiente de Variación ($CV\%$):** Relación porcentual entre la desviación estándar y la media ($CV\% = \frac{s}{\bar{X}} \times 100$). Permite comparar la precisión entre variables con distintas unidades. *(Criterio práctico: si $CV\% > 15\%$, existe alta dispersión o datos atípicos).*
+
+        #### 🔹 Unidad 3: Control Estadístico de Procesos - CEP (Ref. D. Montgomery)
+        * **Proceso Bajo Control Estadístico:** Cuando la variabilidad del proceso responde únicamente a causas naturales y todos los subgrupos se mantienen dentro del **Límite Inferior de Control ($LCI$)** y el **Límite Superior de Control ($LCS$)**.
+        * **Cartas $\bar{X} - R$ (Por Variables):** Monitorean variables continuas en subgrupos de tamaño $n$. La **Carta $\bar{X}$** vigila el centrado del promedio; la **Carta $R$** vigila la estabilidad o dispersión interna de cada lote.
+        * **Gráfico $p$ (Por Atributos):** Evalúa la fracción o proporción de unidades defectuosas por lote inspeccionado.
+        """)
+
+    with st.expander("🛠️ 2. Instructivo de Práctica Autónoma (Actividad sin el Facilitador)", expanded=False):
+        st.markdown("""
+        Sigue estas instrucciones paso a paso cuando realices la práctica asignada de forma independiente:
+
+        1. **Carga de Datos:** Abre el menú lateral izquierdo (tocando `>>` si estás en teléfono), selecciona **"Subir archivo Excel / CSV"** y carga la hoja de cálculo asignada por el profesor (o los datos experimentales de tu equipo).
+        2. **Actividad 1 — Organización (Pestaña Unidad 1):**
+           * Analiza una variable **cualitativa** (ej. `Turno`) y una **cuantitativa** (ej. `pH_Solucion`).
+           * Toma captura de la tabla de frecuencias y del histograma. Explica brevemente cuántas clases generó la Regla de Sturges y dónde se concentra la mayor frecuencia.
+        3. **Actividad 2 — Detección de Errores (Pestaña Unidad 2):**
+           * Selecciona la variable `pH_Solucion`, revisa las tarjetas métricas y lee el **Diagnóstico del Sistema**.
+           * Observa el **Boxplot**, identifica si existen valores atípicos (*outliers*) fuera de los bigotes y justifica con criterio químico cuál medida es más representativa aquí: **¿la Media o la Mediana?**
+        4. **Actividad 3 — Monitoreo de Planta (Pestaña Unidad 3):**
+           * Selecciona la variable `Temperatura_C` con tamaño de subgrupo `n = 5`.
+           * Revisa las **Cartas $\bar{X}$ y $R$**, identifica qué lote o subgrupo se salió de los límites de control ($LCS / LCI$) y propón **dos posibles causas operativas o químicas** que expliquen esa falla en planta.
+        5. **Entrega:** Compila tus capturas junto con tus análisis técnicos en un informe breve identificando a los integrantes del equipo.
+        """)
+
+    with st.expander("🏆 3. Rúbrica de Evaluación del Taller e Informe (Escala: 20 pts)", expanded=False):
+        rubrica_df = pd.DataFrame({
+            "Criterio a Evaluar": [
+                "1. Gestión y Clasificación de Datos",
+                "2. Interpretación de Tendencia y Dispersión",
+                "3. Diagnóstico de Control Estadístico (CEP)",
+                "4. Toma de Decisiones y Vinculación Química"
+            ],
+            "Puntaje": ["4 pts", "5 pts", "6 pts", "5 pts"],
+            "Indicador de Logro Esperado": [
+                "Carga correctamente la base de datos, diferencia variables cualitativas de cuantitativas y explica el agrupamiento (Sturges).",
+                "Decide con criterio químico entre Media y Mediana según el CV% e identifica correctamente valores atípicos en el Boxplot.",
+                "Interpreta las Cartas X-barra y R (o Gráfico p), detecta puntos fuera de control y plantea causas químicas/operativas coherentes.",
+                "Redacta conclusiones y acciones correctivas aplicables al proceso químico o Proyecto Sociointegrador, con capturas nítidas."
+            ]
+        })
+        st.table(rubrica_df)
+
+# ==========================================
+# CONTENIDO DE LAS UNIDADES (REQUIERE DATOS)
+# ==========================================
+if df is not None:
     cols_num = df.select_dtypes(include=[np.number]).columns.tolist()
     cols_cat = df.select_dtypes(exclude=[np.number]).columns.tolist()
 
-    tab1, tab2, tab3 = st.tabs([
-        "📊 Unidad 1: Organización y Frecuencias",
-        "🎯 Unidad 2: Tendencia Central, Orden y Dispersión",
-        "📈 Unidad 3: Control Estadístico de Procesos (CEP)"
-    ])
-
+    # ==========================================
+    # UNIDAD 1: ORGANIZACIÓN Y FRECUENCIAS
+    # ==========================================
     with tab1:
+        with st.expander("👀 Ver tabla de datos crudos", expanded=False):
+            st.dataframe(df, use_container_width=True, hide_index=True)
+
         st.subheader("Organización y Presentación de Datos")
         tipo_var = st.radio(
             "Tipo de variable a analizar:",
@@ -136,6 +210,9 @@ if df is not None:
             else:
                 st.info("No se detectaron columnas cualitativas en este conjunto de datos.")
 
+    # ==========================================
+    # UNIDAD 2: TENDENCIA CENTRAL, ORDEN Y DISPERSIÓN
+    # ==========================================
     with tab2:
         st.subheader("Medidas de Tendencia Central, Orden y Dispersión")
         if cols_num:
@@ -200,6 +277,9 @@ if df is not None:
                 fig_box.add_hline(y=media, line_dash="dash", line_color="red", annotation_text=f"Media: {media:.2f}")
                 st.plotly_chart(fig_box, use_container_width=True)
 
+    # ==========================================
+    # UNIDAD 3: CONTROL ESTADÍSTICO DE PROCESOS (CEP)
+    # ==========================================
     with tab3:
         st.subheader("Control Estadístico de Procesos (Ref: D. Montgomery)")
         tipo_cep = st.radio(
@@ -327,8 +407,13 @@ if df is not None:
             fig_p.update_layout(title="Carta de Control por Atributos (Gráfico p)<br><sub>Lic. Jesús Martín Ruiz González</sub>", xaxis_title="Lote Inspeccionado", yaxis_title="Fracción Defectuosa (p)")
             st.plotly_chart(fig_p, use_container_width=True)
 
-    st.divider()
-    st.caption("© 2026 LabStat Procesos | Autoría y Diseño Pedagógico: **Licenciado Jesús Martín Ruiz González** | Todos los derechos reservados.")
-
 else:
-    st.info("👈 Sube un archivo Excel o CSV en el panel izquierdo para comenzar.")
+    with tab1:
+        st.info("👈 Sube un archivo Excel o CSV en el panel izquierdo (o activa la simulación) para comenzar.")
+    with tab2:
+        st.info("👈 Sube un archivo Excel o CSV en el panel izquierdo (o activa la simulación) para comenzar.")
+    with tab3:
+        st.info("👈 Sube un archivo Excel o CSV en el panel izquierdo (o activa la simulación) para comenzar.")
+
+st.divider()
+st.caption("© 2026 LabStat Procesos | Autoría y Diseño Pedagógico: **Licenciado Jesús Martín Ruiz González** | Todos los derechos reservados.")
